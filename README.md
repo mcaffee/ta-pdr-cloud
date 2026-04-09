@@ -4,7 +4,6 @@ A machine-learning system that predicts **which work steps** a vehicle repair
 will require and **how much time** each step will take, based on an expert
 damage assessment (list of calculated positions + vehicle make).
 
----
 
 ## Quick Start
 
@@ -27,14 +26,13 @@ uvicorn service.app:app --reload
 The API will be available at `http://localhost:8000`.
 Interactive docs: `http://localhost:8000/docs`.
 
----
 
 ## Project Structure
 
 ```
 pdr/
 ├── data/
-│   └── orders_simplified_sample.json   # 491 labelled repair orders, put it here to train
+│   └── orders_simplified_sample.json   # 491 labelled repair orders, not included in the repo, put it here to train
 ├── model/
 │   ├── config.py          # Constants, hyperparameters, work-step definitions
 │   ├── features.py        # Feature extraction pipeline (numeric + make + TF-IDF)
@@ -50,8 +48,6 @@ pdr/
 ├── requirements.txt
 └── README.md
 ```
-
----
 
 ## Approach
 
@@ -152,7 +148,6 @@ Response:
 }
 ```
 
----
 
 ## Reflection
 
