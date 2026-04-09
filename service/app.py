@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 
-from service.prediction_service import PredictionService
+from service.services import PredictionService
 from service.schemas import PredictionRequest, PredictionResponse
 
 logger = logging.getLogger(__name__)
