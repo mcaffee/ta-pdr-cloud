@@ -52,13 +52,13 @@ async def predict(request: PredictionRequest):
     return prediction_service.predict(request.input.model_dump())
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-        'service.app:app',
-        host='localhost',
+        "service.app:app",
+        host="localhost",
         port=8000,
         reload=True,
-        log_level='debug'
+        log_level="debug"
     )

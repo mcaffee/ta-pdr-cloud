@@ -10,8 +10,11 @@ logger = logging.getLogger(__name__)
 
 
 class PredictionService:
-    """Encapsulates prediction business logic, decoupled from HTTP layer."""
-
+    """The model is light-weight so we don't we could in theory serve it right
+    from the worker: 8 workers, each holding ~20 MB model, responds in ~20 ms.
+    =~ 400 RPS on one pod. Of coarse you can have more with Triton, but it
+    looks like an overkill at the moment.
+    """
     def __init__(self) -> None:
         self._predictor: Predictor | None = None
 
@@ -20,7 +23,6 @@ class PredictionService:
         return self._predictor is not None
 
     def load_model(self) -> None:
-        logger.info("Loading model artefacts …")
         self._predictor = Predictor()
         logger.info("Model loaded successfully.")
 
@@ -29,7 +31,7 @@ class PredictionService:
 
     def predict(self, order_input: dict) -> PredictionResponse:
         if self._predictor is None:
-            raise RuntimeError("Model not loaded. Run `python -m model.train` first.")
+            raise RuntimeError("Model not loaded.")
 
         raw = self._predictor.predict_single(order_input)
 
