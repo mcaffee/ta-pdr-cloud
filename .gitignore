@@ -39,6 +39,5 @@ Thumbs.db
 .env
 
 # Project
-notebooks/
 .chromadb/
 data/
