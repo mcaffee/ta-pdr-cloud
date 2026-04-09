@@ -13,7 +13,8 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. The model is pre-trained and you can use it, but you can run this step
+# 2. The model is pre-trained and you can use it, but you can run this step,
+# don't forget to put the json file to ./data/
 python -m model.train
 
 # or with Comet
