@@ -44,7 +44,7 @@ async def health():
     return {"status": "ok", "model_loaded": prediction_service.is_ready}
 
 
-@app.post("/predict", response_model=PredictionResponse)
+@app.post("/api/predict", response_model=PredictionResponse)
 async def predict(request: PredictionRequest):
     if not prediction_service.is_ready:
         raise HTTPException(503, "Model not loaded. Train the model first.")

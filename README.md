@@ -14,13 +14,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-# 2. Train the model (≈ 3 min, includes 5-fold CV)
+# 2. The model is pre-trained and you can use it, but you can run this step
 python -m model.train
 
-# 3. (Optional) Train with CometML experiment tracking
+# or with Comet
 python -m model.train --comet
 
-# 4. Start the prediction API
+# 3. Start the prediction API
 uvicorn service.app:app --reload
 ```
 
