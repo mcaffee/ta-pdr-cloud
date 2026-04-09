@@ -8,7 +8,7 @@ damage assessment (list of calculated positions + vehicle make).
 ## Quick Start
 
 ```bash
-# 1. Create a virtual environment & install dependencies
+# 1. Create a virtual environment & install dependencies (Python 3.12)
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
