@@ -1,17 +1,3 @@
-"""Hurdle model for vehicle repair work-step prediction.
-
-For each of the 14 work steps the model has two stages:
-
-1. **Classifier** — predicts whether the step is needed (binary).
-2. **Regressor** — predicts the time required (trained only on samples
-   where the step was actually performed).
-
-When too few positive samples exist for a reliable regressor the model
-falls back to the median observed time.
-"""
-
-from __future__ import annotations
-
 import logging
 from dataclasses import dataclass, field
 from typing import Any

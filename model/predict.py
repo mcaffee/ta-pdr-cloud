@@ -1,7 +1,3 @@
-"""Convenience wrapper for loading artefacts and running inference."""
-
-from __future__ import annotations
-
 from pathlib import Path
 
 import joblib

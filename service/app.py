@@ -1,11 +1,3 @@
-"""FastAPI service for repair time prediction.
-
-Run:
-    uvicorn service.app:app --reload
-"""
-
-from __future__ import annotations
-
 import logging
 from contextlib import asynccontextmanager
 

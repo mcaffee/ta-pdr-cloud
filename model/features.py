@@ -1,24 +1,10 @@
-"""Feature extraction pipeline.
-
-Transforms raw JSON order data into a flat feature matrix suitable for
-tree-based models.  The pipeline has three parts:
-
-1. Numeric aggregates from calculatedPositions (totals, per-department).
-2. Car make — one-hot encoded with rare makes grouped into OTHER.
-3. TF-IDF over concatenated position descriptions (German text).
-"""
-
-from __future__ import annotations
-
 import json
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.pipeline import Pipeline
 from sklearn.base import BaseEstimator, TransformerMixin
 
 from model.config import (
